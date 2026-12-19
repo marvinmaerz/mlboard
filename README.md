@@ -10,8 +10,7 @@ dashboard plots them. See [PLAN.md](PLAN.md) for the design and milestones.
 |---|---|
 | `client/` | `mlboard`, the Python client (Python ≥ 3.10, no dependencies) |
 | `server/` | `mlboard-server`, FastAPI + SQLModel + SQLite (Python ≥ 3.12) |
-| `web/` | Dashboard: React + TypeScript + Vite, shadcn/ui, Recharts, TanStack Query, Zustand |
-| `scripts/` | `gen_api` (OpenAPI → TS types), `build_web` (bundle UI into the server) |
+| `web/` | Dashboard: React + TypeScript + Vite, shadcn/ui, Recharts, TanStack Query, Zustand, orval |
 
 ## Prerequisites
 
@@ -34,7 +33,11 @@ uv run ruff check .; uv run ruff format --check .
 cd web; npm test; npm run lint; npm run build
 ```
 
-After changing the API: `scripts/gen_api.ps1` (or `.sh`) regenerates
-`web/openapi.json` and `web/src/api/schema.d.ts`. Commit both.
+After changing the API, run `npm run gen:api` in `web/`: it exports
+`web/openapi.json` from the server and regenerates the orval client in
+`web/src/api/generated/` (fetch functions + TanStack Query hooks). Commit both.
+
+`npm run build` in `web/` writes the dashboard into
+`server/src/mlboard_server/static/`, which the server wheel ships.
 
 **PyCharm:** open the repo root and select the uv interpreter at `.venv`.

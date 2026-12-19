@@ -12,6 +12,11 @@ export default defineConfig({
       '@': path.resolve(import.meta.dirname, './src'),
     },
   },
+  build: {
+    // Build straight into the server package; the wheel ships it and FastAPI serves it at "/".
+    outDir: '../server/src/mlboard_server/static',
+    emptyOutDir: true,
+  },
   server: {
     // Backend runs on :8000 in development (`uv run mlboard-server`).
     proxy: {

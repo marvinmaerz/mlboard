@@ -8,7 +8,7 @@
     "/api/v1/healthz": {
       "get": {
         "summary": "Healthz",
-        "operationId": "healthz_api_v1_healthz_get",
+        "operationId": "healthz",
         "responses": {
           "200": {
             "description": "Successful Response",
@@ -19,7 +19,7 @@
                     "type": "boolean"
                   },
                   "type": "object",
-                  "title": "Response Healthz Api V1 Healthz Get"
+                  "title": "Response Healthz"
                 }
               }
             }

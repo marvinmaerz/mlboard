@@ -3,12 +3,23 @@
 import os
 
 from fastapi import APIRouter, FastAPI
+from fastapi.routing import APIRoute
 
 from mlboard_server import __version__
 
 
+def _operation_id(route: APIRoute) -> str:
+    # OpenAPI operationId = route function name, so orval generates e.g. `useListRuns`
+    # instead of `useListRunsApiV1RunsGet`. Route function names must be unique.
+    return route.name
+
+
 def create_app() -> FastAPI:
-    app = FastAPI(title="mlboard", version=__version__)
+    app = FastAPI(
+        title="mlboard",
+        version=__version__,
+        generate_unique_id_function=_operation_id,
+    )
 
     api = APIRouter(prefix="/api/v1")
 

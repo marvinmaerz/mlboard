@@ -11,7 +11,7 @@
     "test": "vitest run",
     "test:watch": "vitest",
     "preview": "vite preview",
-    "gen:api": "openapi-typescript openapi.json -o src/api/schema.d.ts"
+    "gen:api": "uv run python -m mlboard_server.export_openapi openapi.json && orval"
   },
   "dependencies": {
     "@fontsource-variable/geist": "^5.3.1",
@@ -19,7 +19,6 @@
     "class-variance-authority": "^0.7.1",
     "cn": "^0.5.2",
     "lucide-react": "^1.94.0",
-    "openapi-fetch": "^0.17.0",
     "radix-ui": "^1.9.1",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
@@ -37,10 +36,10 @@
     "@types/react-dom": "^19.3.0",
     "@vitejs/plugin-react": "^6.3.1",
     "jsdom": "^29.1.1",
-    "openapi-typescript": "^7.13.0",
+    "orval": "^8.54.0",
     "oxlint": "^1.97.0",
     "tailwindcss": "^4.3.5",
-    "typescript": "~5.9",
+    "typescript": "~7.0.2",
     "vite": "^8.4.3",
     "vitest": "^5.1.2"
   }
