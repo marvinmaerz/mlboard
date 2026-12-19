@@ -39,7 +39,7 @@ SQLite is plenty, no downsampling, polling is fast enough, Recharts is fast enou
 | Topology | Client → Backend ← Dashboard. No direct client → browser path. | Browser can't accept inbound requests; backend is the single source of truth and keeps history. |
 | Live updates | Dashboard **polls** every 5 s with an incremental cursor. | One data point per epoch; removes pub/sub and reconnect logic. SSE possible later without schema changes. |
 | Backend | Python 3.12+, **FastAPI** + **SQLModel** (SQLAlchemy) + **SQLite** (WAL). | Pydantic validation, auto OpenAPI → TS types, one process + one file to deploy. |
-| Frontend | **React + TypeScript + Vite**, **shadcn/ui**, **Recharts**, **TanStack Query**, **Zustand**. | Same stack as Scatool; reuse knowledge/components. |
+| Frontend | **React + TypeScript + Vite**, **shadcn/ui**, **Recharts**, **TanStack Query**, **Zustand**. | Same stack as Scatool|
 | Client | Python ≥ 3.10, **zero runtime dependencies** (stdlib `urllib`, `threading`, `json`). | Never conflicts with pinned training environments. |
 | Client API | Explicit **run object** as the core; optional global facade (`mlboard.log`) on top. | Explicit, testable, safe with Windows *spawn* multiprocessing; facade gives convenience later. |
 | Presentation | Declared **once** via `define_metric`, not per data point. Library-neutral style vocabulary. | Avoids repetition/conflicts and keeps trainer decoupled from the chart library. |
@@ -481,5 +481,4 @@ Open points to clarify with the cluster admins before M5 deployment:
 
 - Exact cluster setup (Phase B items 1–4) — needed before M5 deployment, not before.
 - Should `stale` runs ever be auto-marked `failed` after a long timeout (e.g. 24 h)?
-- Do any of the Scatool chart/shadcn components transfer directly (themes,
-  chart card, legend)? Check at M2.
+
