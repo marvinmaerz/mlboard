@@ -1,0 +1,11 @@
+[project]
+name = "mlboard"
+version = "0.1.0"
+description = "Zero-dependency Python client for logging training metrics to an mlboard server"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = []
+
+[build-system]
+requires = ["uv_build>=0.9,<1"]
+build-backend = "uv_build"

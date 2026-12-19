@@ -1,0 +1,35 @@
+[project]
+name = "mlboard-workspace"
+version = "0.0.0"
+description = "Development workspace for mlboard (client + server)"
+requires-python = ">=3.12"
+dependencies = ["mlboard", "mlboard-server"]
+
+[dependency-groups]
+dev = [
+    "httpx2>=2.18.1",   # FastAPI TestClient
+    "pytest>=8",
+    "ruff>=0.8",
+]
+
+[tool.uv]
+package = false
+
+[tool.uv.workspace]
+members = ["client", "server"]
+
+[tool.uv.sources]
+mlboard = { workspace = true }
+mlboard-server = { workspace = true }
+
+[tool.pytest.ini_options]
+testpaths = ["client/tests", "server/tests"]
+addopts = "--import-mode=importlib"
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"   # client supports 3.10; server/pyproject.toml overrides to py312
+extend-exclude = ["web"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "SIM"]

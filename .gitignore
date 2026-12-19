@@ -1,0 +1,34 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+*.egg-info/
+build/
+dist/
+.pytest_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Secrets / local config
+.env
+.env.*
+!.env.example
+
+# Runtime data
+*.db
+*.db-wal
+*.db-shm
+mlboard-unsent/
+
+# Built frontend copied into the server package by scripts/build_web
+server/src/mlboard_server/static/
+
+# Node (web/ has its own .gitignore as well)
+node_modules/
+
+# IDEs / OS
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
